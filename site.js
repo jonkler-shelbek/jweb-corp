@@ -137,7 +137,7 @@
       photo: $('.mini__photo', mini), nav: $('.mini__nav', mini), titre: $('.mini__titre', mini),
       accroche: $('.mini__accroche', mini), boutons: $('.mini__boutons', mini), cartes: $('.mini__cartes', mini),
     };
-    const profondeurs = [[k.photo, -60], [k.nav, 50], [k.cartes, 80], [k.accroche, 95], [k.titre, 130], [k.boutons, 170]];
+    const profondeurs = [[k.photo, 10], [k.nav, 50], [k.cartes, 80], [k.accroche, 95], [k.titre, 130], [k.boutons, 170]];
     const prix = $('.fenetre__prix');
     let montage = null;
     // un seul curseur : les chantiers passent l'un après l'autre ; celui qui attend accélère celui en cours
@@ -202,7 +202,7 @@
         // le prix tombe
         .fromTo(prix, { scale: 2.2, rotate: -12, autoAlpha: 0 }, { scale: 1, rotate: 0, autoAlpha: 1, duration: .55, ease: 'back.out(2)' })
         .call(dire(() => `en ligne : ${enAdresse(nomAffiche())}`));
-      if (rapide) montage.timeScale(2.2);
+      montage.timeScale(rapide ? 2.2 : 1.3);
     };
     construire(false);
     const reconstruire = () => construire(true);
@@ -290,23 +290,27 @@
       });
     });
 
-    // 4. La voiture 3D de JWeb Auto (78 images Blender) tourne avec le défilement
+    // 4. La voiture 3D de JWeb Auto (78 images Blender) fait un tour (3,6 s) chaque fois qu'elle arrive à l'écran
     const toile = $('#toile-3d');
     const ctx = toile.getContext('2d');
     const N = 78;
     let images = null;
-    const dessiner = (p) => {
-      const im = images && images[Math.min(N - 1, Math.round(p * (N - 1)))];
-      if (im && im.complete && im.naturalWidth) ctx.drawImage(im, 0, 0, toile.width, toile.height);
+    let rotation = null;
+    const charger = () => {
+      images ||= Array.from({ length: N }, (_, n) => Object.assign(new Image(), { src: `images/auto-3d/${String(n).padStart(3, '0')}.webp` }));
+      return Promise.all(images.map((im) => im.decode().catch(() => {})));
     };
-    ScrollTrigger.create({
-      trigger: '.projet--auto', start: 'top 180%', end: 'bottom top',
-      onEnter: () => {
-        if (images) return;
-        images = Array.from({ length: N }, (_, n) => Object.assign(new Image(), { src: `images/auto-3d/${String(n).padStart(3, '0')}.webp` }));
-      },
+    const dessiner = (f) => {
+      const im = images[Math.round(f)];
+      if (im.complete && im.naturalWidth) ctx.drawImage(im, 0, 0, toile.width, toile.height);
+    };
+    const tourner = () => charger().then(() => {
+      if (rotation && rotation.isActive()) return;
+      const t = { f: 0 };
+      rotation = gsap.to(t, { f: N - 1, duration: 3.6, ease: 'power1.inOut', onUpdate: () => dessiner(t.f) });
     });
-    ScrollTrigger.create({ trigger: '.projet--auto', start: 'top bottom', end: 'bottom top', onUpdate: (s) => dessiner(s.progress) });
+    ScrollTrigger.create({ trigger: '.projet--auto', start: 'top 180%', onEnter: charger });
+    ScrollTrigger.create({ trigger: '.projet__3d', start: 'top 85%', end: 'bottom 15%', onEnter: tourner, onEnterBack: tourner });
 
     // 5. Les étapes se raccordent une à une
     const axe = c.conditions.etroit ? 'scaleY' : 'scaleX';

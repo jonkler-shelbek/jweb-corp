@@ -120,7 +120,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .mini__marque { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; font: var(--mini-graisse) 2.8cqi/1 var(--mini-titre); text-transform: var(--mini-casse, none); }
 .mini__liens { display: flex; gap: 3cqi; }
 .mini__liens i { font-style: normal; }
-.mini__corps { align-self: end; padding: 0 4.5cqi 3cqi; text-align: var(--mini-align, left); }
+.mini__corps { transform-style: preserve-3d; align-self: end; padding: 0 4.5cqi 3cqi; text-align: var(--mini-align, left); }
 .mini__titre { font: var(--mini-graisse) var(--mini-taille, 10.5cqi)/.92 var(--mini-titre); letter-spacing: var(--mini-chasse, -0.02em); text-transform: var(--mini-casse, none); overflow-wrap: anywhere; }
 .mini__accroche { margin-top: 1.8cqi; font: 500 2.7cqi/1.3 var(--mini-texte); max-width: 32em; margin-inline: var(--mini-marge, 0); }
 .mini__boutons { display: flex; flex-wrap: wrap; justify-content: var(--mini-justif, flex-start); gap: 1.6cqi; margin-top: 3cqi; font: 700 2.2cqi/1 var(--mini-texte); }
@@ -171,7 +171,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .raye { position: relative; white-space: nowrap; }
 .raye::after { content: ""; position: absolute; left: -.1em; right: -.1em; top: 54%; height: .13em; border-radius: 2px; background: var(--encre); transform: scaleX(var(--raye, 1)); transform-origin: 0 50%; }
 .moi { position: relative; display: inline-block; padding: 0 .15em; font-weight: 800; }
-.moi svg { position: absolute; left: -32%; top: -45%; width: 164%; height: 190%; overflow: visible; pointer-events: none; }
+.moi svg { position: absolute; max-width: none; left: -.45em; top: -.32em; width: calc(100% + .9em); height: calc(100% + .64em); overflow: visible; pointer-events: none; }
 .moi path { fill: none; stroke: var(--encre); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; vector-effect: non-scaling-stroke; }
 .prix__source { grid-column: 1 / -1; max-width: 70ch; font-size: .85rem; line-height: 1.5; color: #3d3a2f; }
 .ticket { position: relative; background: #fffdf7; padding: 1.6rem 1.6rem 2.4rem; box-shadow: 0 28px 50px -24px rgb(17 17 17 / .55); transform: rotate(1.4deg); --dent: 12px;
