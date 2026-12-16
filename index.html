@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J-Web Corp · Le site de votre commerce pour 400 €</title>
+<meta name="description" content="J-Web Corp construit le site internet de votre commerce pour 400 € : sur mesure, adapté au téléphone, mis en ligne pour vous.">
+<!-- shortcut: noindex tant que les mentions légales ne sont pas complètes ; à retirer avant la mise en ligne -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images/metier-restaurant.jpg" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <a class="entete__logo" href="#haut" aria-label="J-Web Corp, retour en haut"><img src="images/logo-clair.svg" alt="" width="162" height="50"></a>
+  <nav aria-label="Menu principal">
+    <ul class="menu">
+      <li><a href="#prix">Le prix</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#etapes">Étapes</a></li>
+      <li><a href="#questions">Questions</a></li>
+    </ul>
+  </nav>
+  <a class="bouton bouton--encre entete__appel" href="#contact">Demander mon site</a>
+  <div class="chantier" aria-hidden="true"><span class="chantier__barre" id="chantier-barre"></span></div>
+</header>
+<p class="chantier__texte" aria-hidden="true">Page construite à <b id="chantier-pourcent">0</b>&nbsp;%</p>
+
+<!-- Curseur de démonstration : il « construit » la page (décoratif) -->
+<div class="curseur" id="curseur" aria-hidden="true">
+  <svg viewBox="0 0 28 32"><path d="M3 2.5 24 17.4l-9.3 1.6 5.6 10.2-4.3 2.3-5.6-10.3L3 27.6Z" fill="#111" stroke="#c6f432" stroke-width="2.2" stroke-linejoin="round"/></svg>
+  <span class="curseur__onde"></span>
+</div>
+
+<main id="contenu">
+
+<section class="ouverture" id="haut" aria-labelledby="titre-ouverture">
+  <div class="ouverture__texte">
+    <h1 id="titre-ouverture">Le site de votre commerce.<span class="prix-titre"> 400&nbsp;€.</span></h1>
+    <p class="console" aria-live="off"><span class="console__invite" aria-hidden="true">J<i></i></span><span id="console">votre site se construit…</span></p>
+    <ul class="atouts" aria-label="Ce que vous obtenez">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Sur mesure</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Téléphone et ordinateur</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Mis en ligne pour vous</li>
+    </ul>
+
+    <form class="essai" id="essai" action="#contact">
+      <div class="essai__ligne">
+        <label class="visuellement-cache" for="nom-commerce">Le nom de votre commerce</label>
+        <input class="essai__champ" id="nom-commerce" name="nom" type="text" maxlength="40" autocomplete="organization" placeholder="Votre commerce" spellcheck="false">
+        <button class="bouton bouton--encre" type="submit">Je veux ce site</button>
+      </div>
+      <fieldset class="metiers">
+        <legend class="visuellement-cache">Votre métier</legend>
+        <label class="puce"><input type="radio" name="metier" value="restaurant" checked><span>Restaurant</span></label>
+        <label class="puce"><input type="radio" name="metier" value="garage"><span>Garage</span></label>
+        <label class="puce"><input type="radio" name="metier" value="coiffure"><span>Coiffure</span></label>
+        <label class="puce"><input type="radio" name="metier" value="boulangerie"><span>Boulangerie</span></label>
+      </fieldset>
+      <p class="essai__aide">Tapez votre nom, choisissez votre métier&nbsp;: votre site se monte à droite.</p>
+    </form>
+  </div>
+
+  <figure class="scene" id="scene">
+    <div class="fenetre fenetre--3d" id="apercu">
+      <div class="fenetre__barre">
+        <span class="fenetre__points" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="fenetre__adresse"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none"/></svg><span id="adresse">le-comptoir.fr</span></span>
+      </div>
+      <div class="mini" data-metier="restaurant" aria-hidden="true">
+        <div class="mini__grille"></div>
+        <div class="mini__photo calque" data-calque="photo"><img id="mini-photo" src="images/metier-restaurant.jpg" alt="" width="1000" height="667"></div>
+        <div class="mini__nav calque" data-calque="menu"><span class="mini__marque" data-nom>Le Comptoir</span><span class="mini__liens" data-liens><i>La carte</i><i>Réserver</i><i>Venir</i></span></div>
+        <div class="mini__corps">
+          <p class="mini__titre calque" data-calque="titre" data-nom>Le Comptoir</p>
+          <p class="mini__accroche calque" data-calque="texte" data-accroche>Cuisine maison, sur place ou à emporter</p>
+          <p class="mini__boutons calque" data-calque="boutons"><span data-b1>Réserver une table</span><span data-b2>Voir la carte</span></p>
+        </div>
+        <ul class="mini__cartes calque" data-calque="services" data-cartes><li>Sur place</li><li>À emporter</li><li>Livraison</li></ul>
+      </div>
+      <span class="fenetre__prix" aria-hidden="true">400&nbsp;€</span>
+    </div>
+    <figcaption class="visuellement-cache">Aperçu d'un site d'exemple qui reprend le nom et le métier saisis.</figcaption>
+  </figure>
+</section>
+
+<section class="prix" id="prix" aria-labelledby="titre-prix" data-chantier="section.prix">
+  <div class="prix__comparaison">
+    <h2 id="titre-prix" data-tape>Ailleurs&nbsp;: 3&nbsp;500&nbsp;€.<br>Ici&nbsp;: 400&nbsp;€.</h2>
+    <ul class="barres" aria-label="Comparaison des prix d'un site vitrine">
+      <li class="barre" style="--part: 1"><span class="barre__nom">Site vitrine en agence <small>prix médian*</small></span><span class="barre__jauge"><b data-compte="3500">3&nbsp;500&nbsp;€</b></span></li>
+      <li class="barre" style="--part: .343"><span class="barre__nom">Forfait d'entrée d'une agence <small>médiane*</small></span><span class="barre__jauge"><b data-compte="1200">1&nbsp;200&nbsp;€</b></span></li>
+      <li class="barre barre--nous" style="--part: .114"><span class="barre__nom">J-Web Corp</span><span class="barre__jauge"><b>400&nbsp;€</b></span></li>
+    </ul>
+    <p class="prix__choc">Près de <strong>9&nbsp;fois</strong> moins cher.</p>
+    <p class="prix__pourquoi">Pas de locaux, pas de commerciaux&nbsp;: juste moi, et une méthode rodée.</p>
+  </div>
+
+  <div class="ticket" id="ticket">
+    <p class="ticket__entete"><img src="images/logo-clair.svg" alt="J-Web Corp" width="130" height="40"><span>Ticket n°&nbsp;0001 · offre de lancement</span></p>
+    <ul class="ticket__lignes">
+      <li><span>Design sur mesure</span><b>inclus</b></li>
+      <li><span>Jusqu'à 5 pages</span><b>inclus</b></li>
+      <li><span>Version téléphone</span><b>inclus</b></li>
+      <li><span>Bouton d'appel et formulaire</span><b>inclus</b></li>
+      <li><span>Référencement Google de base</span><b>inclus</b></li>
+      <li><span>Mise en ligne</span><b>inclus</b></li>
+      <li><span>Gestion de l'hébergement</span><b>offerte</b></li>
+    </ul>
+    <p class="ticket__total"><span>Total</span><strong>400&nbsp;€</strong></p>
+    <p class="ticket__note">Seul l'hébergement se paie à part, à votre nom&nbsp;: environ 84&nbsp;€&nbsp;HT par an.</p>
+  </div>
+  <p class="prix__source">* La Fabrique du Net, baromètre des tarifs des agences 2026&nbsp;: site vitrine, médiane de 3&nbsp;500&nbsp;€ sur 380 budgets réels (la moitié entre 2&nbsp;000 et 8&nbsp;000&nbsp;€)&nbsp;; forfait d'entrée médian de 1&nbsp;200&nbsp;€ sur 106 forfaits publiés par 83 agences. Consulté le 16/12/2026. Hébergement&nbsp;: tarif o2switch relevé en novembre 2026.</p>
+</section>
+
+<section class="realisations" id="realisations" aria-labelledby="titre-realisations" data-chantier="section.realisations">
+  <h2 id="titre-realisations" data-tape>Déjà construits.</h2>
+
+  <article class="projet projet--auto">
+    <div class="projet__texte">
+      <h3>JWeb Auto</h3>
+      <p>Garage de carrosserie et de mécanique.</p>
+      <ul class="etiquettes"><li>Animation 3D</li><li>Devis par photos</li><li>Avant / après</li></ul>
+    </div>
+    <div class="projet__visuels">
+      <div class="fenetre fenetre--sombre projet__3d">
+        <div class="fenetre__barre"><span class="fenetre__points" aria-hidden="true"><i></i><i></i><i></i></span><span class="fenetre__adresse">rendu 3D · Blender</span></div>
+        <canvas id="toile-3d" width="640" height="480" role="img" aria-label="Rendu 3D réalisé avec Blender : la caméra tourne autour d'une voiture bleue à l'aile enfoncée, dans un atelier."></canvas>
+        <img class="projet__3d-repli" src="images/auto-3d/000.webp" alt="" width="640" height="480">
+        <span class="pastille-3d" aria-hidden="true">Descendez&nbsp;: la voiture tourne</span>
+      </div>
+      <div class="fenetre fenetre--sombre projet__ecran">
+        <div class="fenetre__barre"><span class="fenetre__points" aria-hidden="true"><i></i><i></i><i></i></span><span class="fenetre__adresse">jweb-auto</span></div>
+        <img src="images/jweb-auto-ordinateur.jpg" alt="Accueil de JWeb Auto sur ordinateur : titre Carrosserie et mécanique, voiture grise sur un pont élévateur, boutons Appeler le garage et Devis par photos." width="1440" height="900" loading="lazy">
+      </div>
+      <div class="telephone"><img src="images/jweb-auto-telephone.jpg" alt="JWeb Auto sur téléphone, avec les boutons Appeler et Demander un devis en bas de l'écran." width="390" height="844" loading="lazy"></div>
+    </div>
+  </article>
+
+  <article class="projet projet--grill">
+    <div class="projet__texte">
+      <h3>JWeb Grill</h3>
+      <p>Restaurant, sur place et à emporter.</p>
+      <ul class="etiquettes"><li>Carte complète</li><li>Ouvert maintenant</li><li>Barre d'action mobile</li></ul>
+      <a class="bouton bouton--citron" href="https://jonkler-shelbek.github.io/jweb-grill-demo/" rel="noopener noreferrer" target="_blank">Visiter le site<span class="visuellement-cache"> JWeb Grill (nouvel onglet)</span></a>
+    </div>
+    <div class="projet__visuels">
+      <div class="fenetre fenetre--sombre projet__ecran">
+        <div class="fenetre__barre"><span class="fenetre__points" aria-hidden="true"><i></i><i></i><i></i></span><span class="fenetre__adresse">jweb-grill</span></div>
+        <img src="images/jweb-grill-ordinateur.jpg" alt="Accueil de JWeb Grill sur ordinateur : grand lettrage du restaurant, brochette grillée, adresse, horaires et boutons Commander, Réserver, Itinéraire." width="1440" height="900" loading="lazy">
+      </div>
+      <div class="telephone"><img src="images/jweb-grill-telephone.jpg" alt="JWeb Grill sur téléphone, avec la barre Commander, Réserver, Itinéraire." width="390" height="844" loading="lazy"></div>
+    </div>
+  </article>
+  <p class="realisations__note">Commerces fictifs, créés pour montrer le travail. Le vôtre aura sa propre identité.</p>
+</section>
+
+<section class="etapes" id="etapes" aria-labelledby="titre-etapes" data-chantier="section.etapes">
+  <h2 id="titre-etapes" data-tape>Zéro technique pour vous.</h2>
+  <div class="tuyau">
+    <span class="tuyau__ligne" aria-hidden="true"><span class="tuyau__remplissage"></span></span>
+    <ol class="tuyau__etapes">
+      <li><span class="noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.7 4.4-2.1 1.4a11 11 0 0 0 5.5 5.5l1.4-2.1 4.4 1.7v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg></span><h3>Un appel</h3><p>15 minutes pour parler de votre commerce.</p></li>
+      <li><span class="noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 6 10 3.5h4L15.5 6"/></svg></span><h3>Vos photos</h3><p>Et vos horaires, vos prix. Par message.</p></li>
+      <li><span class="noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M9.5 12.5l2 2 3.5-4"/></svg></span><h3>Vous validez</h3><p>Sur votre téléphone. Je corrige.</p></li>
+      <li><span class="noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3>En ligne</h3><p>Environ une semaine après vos contenus.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="questions" id="questions" aria-labelledby="titre-questions" data-chantier="section.questions">
+  <h2 id="titre-questions" data-tape>Questions rapides.</h2>
+  <div class="questions__liste">
+    <details><summary>5 pages, c'est quoi&nbsp;?</summary><p>Accueil, services ou carte, photos, venir vous voir, mentions légales. Une page de plus se chiffre avant.</p></details>
+    <details><summary>Le site est à moi&nbsp;?</summary><p>Oui. Nom de domaine et hébergement à votre nom, fichiers remis. Vous partez avec tout si vous voulez.</p></details>
+    <details><summary>Je n'ai pas de photos.</summary><p>Je vous montre comment les prendre au téléphone. Vos vrais produits rassurent plus que des images de banque.</p></details>
+    <details><summary>Et pour changer un horaire plus tard&nbsp;?</summary><p>Un message suffit pour un horaire, un prix ou une photo. Une nouvelle page se chiffre avant.</p></details>
+    <details><summary>Boutique en ligne, réservation&nbsp;?</summary><p>Le site peut renvoyer vers votre service de réservation ou de commande. Une boutique complète se fait sur devis.</p></details>
+    <details><summary>Et l'hébergement&nbsp;?</summary><p>Environ 84&nbsp;€&nbsp;HT par an chez o2switch (tarif de novembre 2026), payé à votre nom. Je m'en occupe gratuitement.</p></details>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="titre-contact" data-chantier="section.contact">
+  <div class="contact__texte">
+    <h2 id="titre-contact" data-tape>On construit le vôtre&nbsp;?</h2>
+    <p>Un nom, un numéro. Je vous rappelle, sans engagement.</p>
+  </div>
+  <div class="fenetre fenetre--formulaire">
+    <div class="fenetre__barre"><span class="fenetre__points" aria-hidden="true"><i></i><i></i><i></i></span><span class="fenetre__adresse">Nouvelle demande</span></div>
+    <!-- shortcut: le formulaire ouvre la messagerie du visiteur (mailto), sans serveur ; data-destinataire vide = adresse pas encore fournie -->
+    <form class="formulaire" id="formulaire" data-destinataire="" novalidate>
+      <div class="champ"><label for="f-prenom">Votre prénom</label><input id="f-prenom" name="prenom" type="text" autocomplete="given-name" required></div>
+      <div class="champ"><label for="f-commerce">Votre commerce</label><input id="f-commerce" name="commerce" type="text" autocomplete="organization" required></div>
+      <div class="champ"><label for="f-metier">Votre métier</label><input id="f-metier" name="metier" type="text" placeholder="Restaurant, garage, fleuriste…"></div>
+      <div class="champ"><label for="f-joindre">Téléphone ou e-mail</label><input id="f-joindre" name="joindre" type="text" autocomplete="tel" required aria-describedby="f-joindre-aide"><span class="champ__aide" id="f-joindre-aide">Pour vous rappeler, rien d'autre.</span></div>
+      <div class="champ champ--large"><label for="f-message">Un mot sur votre projet <span class="facultatif">(facultatif)</span></label><textarea id="f-message" name="message" rows="3"></textarea></div>
+      <div class="formulaire__pied">
+        <button class="bouton bouton--citron" type="submit">Envoyer ma demande</button>
+        <p class="formulaire__statut" id="statut" role="status" aria-live="polite"></p>
+      </div>
+      <p class="formulaire__rgpd">Le bouton ouvre votre messagerie avec la demande rédigée. Vos informations servent seulement à vous recontacter. <a href="mentions-legales.html#donnees">Données personnelles</a>.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <div class="pied__lettrage" aria-hidden="true">
+    <svg viewBox="0 0 450 110" preserveAspectRatio="xMidYMax meet"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 5)"><path d="M52 8V70A22 22 0 0 1 8 70"/><path transform="translate(74 0)" d="M8 52H32"/><path transform="translate(128 0)" d="M8 8 32 92 56 26 80 92 104 8"/><path transform="translate(254 0)" d="M54 8H8V92H54M8 50H46"/><path transform="translate(330 0)" d="M8 8H34A21 21 0 0 1 34 50H8M34 50H38A21 21 0 0 1 38 92H8V8"/></g></svg>
+  </div>
+  <div class="pied__bas">
+    <img src="images/logo-sombre.svg" alt="J-Web Corp" width="130" height="40">
+    <p>Sites internet pour les commerces et les artisans.</p>
+    <p class="pied__liens"><a href="#contact">Demander mon site</a><a href="mentions-legales.html">Mentions légales et crédits</a></p>
+    <p class="pied__copie">© 2026 J-Web Corp</p>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>
