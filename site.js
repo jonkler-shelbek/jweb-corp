@@ -6,6 +6,7 @@
     garage: { nom: 'Garage du Centre', photo: 'images/metier-garage.jpg', liens: ['Carrosserie', 'Mécanique', 'Venir'], accroche: 'Carrosserie, mécanique et entretien', b1: 'Appeler le garage', b2: 'Devis par photos', cartes: ['Carrosserie', 'Mécanique', 'Pneus'], libelle: 'Garage' },
     coiffure: { nom: 'Atelier Coiffure', photo: 'images/metier-coiffure.jpg', liens: ['Prestations', 'Tarifs', 'Rendez-vous'], accroche: 'Coupe, couleur et barbe, sur rendez-vous', b1: 'Prendre rendez-vous', b2: 'Voir les tarifs', cartes: ['Coupe', 'Couleur', 'Barbe'], libelle: 'Coiffure' },
     boulangerie: { nom: 'La Fournée', photo: 'images/metier-boulangerie.jpg', liens: ['Le pain', 'Gâteaux', 'Horaires'], accroche: 'Pain au levain, cuit chaque matin', b1: 'Commander un gâteau', b2: 'Nos horaires', cartes: ['Pains', 'Viennoiseries', 'Gâteaux'], libelle: 'Boulangerie' },
+    boutique: { nom: 'Atelier Faïence', photo: 'images/metier-boutique.jpg', liens: ['Boutique', 'Nouveautés', 'Panier'], accroche: 'Céramiques faites main, livrées chez vous', b1: 'Voir la boutique', b2: 'Nouveautés', cartes: ['Bols', 'Tasses', 'Théières'], libelle: 'Boutique en ligne' },
   };
 
   const $ = (sel, racine = document) => racine.querySelector(sel);
@@ -121,8 +122,8 @@
     // Le curseur vole vers un point d'un élément (fractions de sa largeur et de sa hauteur)
     const rect = (cible) => (typeof cible === 'string' ? $(cible) : cible).getBoundingClientRect();
     const vers = (cible, fx = .3, fy = .5, duree = .55) => gsap.to(curseur, {
-      x: () => { const r = rect(cible); return r.left + r.width * fx; },
-      y: () => { const r = rect(cible); return r.top + r.height * fy; },
+      x: () => { const r = rect(cible); return r.left + scrollX + r.width * fx; },
+      y: () => { const r = rect(cible); return r.top + scrollY + r.height * fy; },
       autoAlpha: 1, duration: duree, ease: 'power3.inOut',
     });
     const clic = () => gsap.timeline()
@@ -139,13 +140,23 @@
     const profondeurs = [[k.photo, -60], [k.nav, 50], [k.cartes, 80], [k.accroche, 95], [k.titre, 130], [k.boutons, 170]];
     const prix = $('.fenetre__prix');
     let montage = null;
+    // un seul curseur : les chantiers passent l'un après l'autre ; celui qui attend accélère celui en cours
+    const file = [];
+    let enCours = null;
+    const suivant = () => { enCours = file.shift() || null; if (enCours) enCours.play(); };
+    const jouer = (tl) => {
+      file.push(tl);
+      if (montage && montage.isActive()) montage.timeScale(5);
+      else if (enCours) enCours.timeScale(3);
+      else suivant();
+    };
 
     const construire = (rapide) => {
       if (montage) montage.progress(1).kill();
       const t = { n: 0 };
       const nom = nomAffiche();
-      montage = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => gsap.to(curseur, { autoAlpha: 0, duration: .3 }) })
-        .set(curseur, { x: () => rect(fenetre).right - 30, y: () => rect(fenetre).bottom - 20 })
+      montage = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => { gsap.to(curseur, { autoAlpha: 0, duration: .3 }); if (!enCours) suivant(); } })
+        .set(curseur, { x: () => rect(fenetre).right + scrollX - 30, y: () => rect(fenetre).bottom + scrollY - 20 })
         .set('.mini__grille', { autoAlpha: 1 })
         .set([...Object.values(k), prix], { autoAlpha: 0 })
         .call(() => { k.titre.textContent = ''; })
@@ -227,6 +238,7 @@
       const blocs = $$(BLOCS[section.id] || '', section);
       const tl = gsap.timeline({ paused: true })
         .call(() => section.classList.add('en-chantier'))
+        .set(curseur, { x: () => scrollX + innerWidth * .8, y: () => scrollY + innerHeight * .95 })
         .add(vers(titre, .05, .5, .5))
         .add(clic())
         .fromTo(titre, { clipPath: 'inset(-10% 100% -10% 0%)' }, { clipPath: 'inset(-10% 0% -10% 0%)', duration: .7, ease: 'steps(14)' }, '<')
@@ -236,22 +248,38 @@
         .call(() => { blocs.forEach((b) => b.classList.remove('plan')); section.classList.remove('en-chantier'); }, null, '>.5');
 
       if (section.id === 'prix') {
-        tl.fromTo('.barre__jauge', { scaleX: 0 }, { scaleX: 1, duration: .9, stagger: .15, ease: 'expo.out' }, 1)
+        const colonne = $('.prix__comparaison', section);
+        tl.fromTo('.barre__jauge', { scaleX: 0 }, { scaleX: 1, duration: .9, stagger: .2, ease: 'expo.out' }, 1)
+          // 3 500 € tombe lourdement, chargé de tout ce qu'il faut payer
+          .fromTo('.barre--lourde .barre__jauge', { y: -40 }, { y: 0, duration: .8, ease: 'bounce.out' }, 1)
+          .fromTo('.barre__poids i', { autoAlpha: 0, scale: .5 }, { autoAlpha: 1, scale: 1, stagger: .1, duration: .3, ease: 'back.out(3)' }, 1.5)
           .call(() => $$('[data-compte]').forEach((b) => {
             const o = { v: 0 };
-            gsap.to(o, { v: +b.dataset.compte, duration: 1, ease: 'power2.out', onUpdate: () => { b.textContent = Math.round(o.v).toLocaleString('fr-FR') + ' €'; } });
+            gsap.to(o, { v: +b.dataset.compte, duration: 1, ease: 'power2.out', onUpdate: () => { b.textContent = Math.round(o.v).toLocaleString('fr-FR') + '\u00a0€'; } });
           }), null, 1)
-          .add(vers('.barre--nous .barre__jauge', .6, .5, .45), 1.9)
+          // 400 € : tampon et onde
+          .add(vers('.barre__eclat', .5, .5, .45), 2)
           .add(clic())
-          .fromTo('.barre--nous .barre__jauge', { scale: 1.35 }, { scale: 1, duration: .5, ease: 'back.out(3)' }, '<')
-          .fromTo('.prix__choc strong', { scale: .3, rotate: -8 }, { scale: 1, rotate: 0, duration: .55, ease: 'back.out(2.5)' }, '<.2')
+          .fromTo('.barre__eclat', { scale: 3, rotate: -24, autoAlpha: 0 }, { scale: 1, rotate: -3, autoAlpha: 1, duration: .45, ease: 'back.out(2.2)' }, '<')
+          .fromTo('.barre__onde', { scale: .7, autoAlpha: 1 }, { scale: 1.6, autoAlpha: 0, duration: .7, ease: 'power2.out' }, '>-.1')
+          // boum : 9 fois moins cher
+          .fromTo('.prix__choc strong', { scale: 4.5, rotate: -14, autoAlpha: 0 }, { scale: 1, rotate: 0, autoAlpha: 1, duration: .3, ease: 'power4.in' }, '>-.2')
+          .fromTo(colonne, { x: -16 }, { x: 0, duration: .7, ease: 'elastic.out(1, .22)' }, '>')
+          .fromTo('.choc__onde', { scale: .8, autoAlpha: 1 }, { scale: 1.9, autoAlpha: 0, duration: .7, ease: 'power2.out' }, '<')
+          // pas de locaux, pas de commerciaux : juste moi
+          .fromTo('.raye', { '--raye': 0 }, { '--raye': 1, duration: .3, stagger: .3, ease: 'power2.inOut' }, '>-.3')
+          .fromTo('.moi path', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .6, ease: 'power2.inOut' }, '>.05')
           .fromTo('.ticket__lignes li', { autoAlpha: 0, x: -12 }, { autoAlpha: 1, x: 0, stagger: .06, duration: .35 }, 1.2)
+          .fromTo('.ticket__cadeau b', { scale: 2.4, rotate: -20, autoAlpha: 0 }, { scale: 1, rotate: -3, autoAlpha: 1, duration: .45, ease: 'back.out(2.5)' }, '>')
           .fromTo('.ticket__total strong', { scale: 1.6, rotate: -6, autoAlpha: 0 }, { scale: 1, rotate: 0, autoAlpha: 1, duration: .55, ease: 'back.out(2)' }, '>.05')
           .to(curseur, { autoAlpha: 0, duration: .3 }, '>.2');
       }
       // page ouverte plus bas (lien, rechargement) : la section est déjà construite
       if (section.getBoundingClientRect().top < innerHeight * .85) tl.progress(1);
-      else ScrollTrigger.create({ trigger: section, start: 'top 88%', once: true, onEnter: () => tl.play() });
+      else {
+        tl.eventCallback('onComplete', suivant);
+        ScrollTrigger.create({ trigger: section, start: 'top 88%', once: true, onEnter: () => jouer(tl) });
+      }
     });
 
     // 3. Les écrans des réalisations se redressent en 3D pendant le défilement
