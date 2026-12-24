@@ -9,14 +9,29 @@
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="images/metier-restaurant.jpg" as="image">
-<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://jonkler-shelbek.github.io/jweb-corp/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="J-Web Corp">
+<meta property="og:title" content="Le site de votre commerce pour 400 €">
+<meta property="og:description" content="Sur mesure, adapté au téléphone, mis en ligne pour vous.">
+<meta property="og:url" content="https://jonkler-shelbek.github.io/jweb-corp/">
+<meta property="og:image" content="https://jonkler-shelbek.github.io/jweb-corp/images/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Une devanture de commerce éclairée le soir, à l'enseigne J-Web Corp, avec le prix : 400 €.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"J-Web Corp","description":"Création de sites internet pour les commerces et les artisans.","url":"https://jonkler-shelbek.github.io/jweb-corp/","image":"https://jonkler-shelbek.github.io/jweb-corp/images/partage.jpg","telephone":"+33667213194","email":"jweb.corp99@gmail.com","areaServed":{"@type":"Country","name":"France"},"makesOffer":{"@type":"Offer","name":"Site vitrine, jusqu'à 5 pages","price":"400","priceCurrency":"EUR"}}
+</script>
+<link rel="stylesheet" href="style.css?v=0.3.1">
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
 
 <header class="entete">
   <a class="entete__logo" href="#haut" aria-label="J-Web Corp, retour en haut"><img src="images/logo-clair.svg" alt="" width="162" height="50"></a>
+  <p class="chantier__texte" aria-hidden="true">Page construite à <b id="chantier-pourcent">0</b>&nbsp;%</p>
   <nav aria-label="Menu principal">
     <ul class="menu">
       <li><a href="#prix">Le prix</a></li>
@@ -28,7 +43,6 @@
   <a class="bouton bouton--encre entete__appel" href="#contact">Demander mon site</a>
   <div class="chantier" aria-hidden="true"><span class="chantier__barre" id="chantier-barre"></span></div>
 </header>
-<p class="chantier__texte" aria-hidden="true">Page construite à <b id="chantier-pourcent">0</b>&nbsp;%</p>
 
 <!-- Curseur de démonstration : il « construit » la page (décoratif) -->
 <div class="curseur" id="curseur" aria-hidden="true">
@@ -60,9 +74,9 @@
         <label class="puce"><input type="radio" name="metier" value="garage"><span>Garage</span></label>
         <label class="puce"><input type="radio" name="metier" value="coiffure"><span>Coiffure</span></label>
         <label class="puce"><input type="radio" name="metier" value="boulangerie"><span>Boulangerie</span></label>
-        <label class="puce"><input type="radio" name="metier" value="boutique"><span>Boutique en ligne</span></label>
+        <label class="puce"><input type="radio" name="metier" value="boutique"><span>Boutique</span></label>
       </fieldset>
-      <p class="essai__aide">Tapez votre nom, choisissez votre métier&nbsp;: votre site se monte à droite.</p>
+      <p class="essai__aide">Tapez votre nom, choisissez votre métier&nbsp;: l'enseigne s'allume et votre site se monte.</p>
     </form>
   </div>
 
@@ -73,8 +87,8 @@
         <span class="fenetre__adresse"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none"/></svg><span id="adresse">le-comptoir.fr</span></span>
       </div>
       <div class="mini" data-metier="restaurant" aria-hidden="true">
-        <div class="mini__grille"></div>
         <div class="mini__photo calque" data-calque="photo"><img id="mini-photo" src="images/metier-restaurant.jpg" alt="" width="1000" height="667"></div>
+        <canvas class="mini__devanture" id="devanture" width="880" height="578"></canvas>
         <div class="mini__nav calque" data-calque="menu"><span class="mini__marque" data-nom>Le Comptoir</span><span class="mini__liens" data-liens><i>La carte</i><i>Réserver</i><i>Venir</i></span></div>
         <div class="mini__corps">
           <p class="mini__titre calque" data-calque="titre" data-nom>Le Comptoir</p>
@@ -91,7 +105,7 @@
 
 <section class="prix" id="prix" aria-labelledby="titre-prix" data-chantier="section.prix">
   <div class="prix__comparaison">
-    <h2 id="titre-prix" data-tape>Ailleurs&nbsp;: 3&nbsp;500&nbsp;€.<br>Ici&nbsp;: 400&nbsp;€.</h2>
+    <h2 id="titre-prix" data-tape>Ailleurs&nbsp;: 3&nbsp;500&nbsp;€*.<br>Ici&nbsp;: 400&nbsp;€.</h2>
     <ul class="barres" aria-label="Comparaison des prix d'un site vitrine">
       <li class="barre barre--lourde" style="--part: 1"><span class="barre__nom">Site vitrine en agence <small>prix médian*</small></span><span class="barre__jauge"><span class="barre__poids" aria-hidden="true"><i>Réunions</i><i>Chef de projet</i><i>Allers-retours</i></span><b data-compte="3500">3&nbsp;500&nbsp;€</b></span></li>
       <li class="barre" style="--part: .343"><span class="barre__nom">Forfait d'entrée d'une agence <small>médiane*</small></span><span class="barre__jauge"><b data-compte="1200">1&nbsp;200&nbsp;€</b></span></li>
@@ -115,7 +129,7 @@
     <p class="ticket__total"><span>Total</span><strong>400&nbsp;€</strong></p>
     <p class="ticket__note">Seul l'hébergement se paie à part, à votre nom&nbsp;: environ 84&nbsp;€&nbsp;HT par an. TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</p>
   </div>
-  <p class="prix__source">* La Fabrique du Net, baromètre des tarifs des agences 2026&nbsp;: site vitrine, médiane de 3&nbsp;500&nbsp;€ sur 380 budgets réels (la moitié entre 2&nbsp;000 et 8&nbsp;000&nbsp;€)&nbsp;; forfait d'entrée médian de 1&nbsp;200&nbsp;€ sur 106 forfaits publiés par 83 agences. Consulté le 16/12/2026. Hébergement&nbsp;: tarif o2switch relevé en novembre 2026.</p>
+  <p class="prix__source">* Prix médians en agence, baromètre 2026 de La Fabrique du Net. Hébergement&nbsp;: tarif o2switch, novembre 2026.</p>
 </section>
 
 <section class="realisations" id="realisations" aria-labelledby="titre-realisations" data-chantier="section.realisations">
@@ -164,12 +178,27 @@
   <h2 id="titre-etapes" data-tape>Zéro technique pour vous.</h2>
   <div class="tuyau">
     <span class="tuyau__ligne" aria-hidden="true"><span class="tuyau__remplissage"></span></span>
-    <ol class="tuyau__etapes">
+    <ol class="tuyau__etapes" role="list">
       <li><span class="noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.7 4.4-2.1 1.4a11 11 0 0 0 5.5 5.5l1.4-2.1 4.4 1.7v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg></span><h3>Un appel</h3><p>15 minutes pour parler de votre commerce.</p></li>
       <li><span class="noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 6 10 3.5h4L15.5 6"/></svg></span><h3>Vos photos</h3><p>Et vos horaires, vos prix. Par message.</p></li>
       <li><span class="noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M9.5 12.5l2 2 3.5-4"/></svg></span><h3>Vous validez</h3><p>Sur votre téléphone. Je corrige.</p></li>
       <li><span class="noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3>En ligne</h3><p>Environ une semaine après vos contenus.</p></li>
     </ol>
+  </div>
+</section>
+
+<section class="qui" id="qui" aria-labelledby="titre-qui" data-chantier="section.qui">
+  <button class="carte" id="carte" type="button" aria-label="Retourner la carte de visite">
+    <span class="carte__corps">
+      <img class="carte__face" src="images/carte-contact.webp" alt="Carte de visite de J-Web Corp, toute la France : 06 67 21 31 94, jweb.corp99@gmail.com." width="860" height="577" loading="lazy">
+      <img class="carte__face carte__face--dos" src="images/carte-recto.webp" alt="" width="860" height="577" loading="lazy">
+    </span>
+  </button>
+  <div class="qui__texte">
+    <h2 id="titre-qui" data-tape>Un seul interlocuteur.</h2>
+    <p>Je dessine votre site, je le mets en ligne et je décroche quand vous appelez. Vous parlez à la même personne du premier appel aux retouches.</p>
+    <p>Tout se fait par téléphone et par message, partout en France.</p>
+    <p class="qui__liens"><a class="bouton bouton--encre" href="tel:+33667213194">Appeler le 06&nbsp;67&nbsp;21&nbsp;31&nbsp;94</a><a class="lien-fleche" href="mailto:jweb.corp99@gmail.com">jweb.corp99@gmail.com</a></p>
   </div>
 </section>
 
@@ -189,6 +218,7 @@
   <div class="contact__texte">
     <h2 id="titre-contact" data-tape>On construit le vôtre&nbsp;?</h2>
     <p>Un nom, un numéro. Je vous rappelle, sans engagement.</p>
+    <p class="contact__tel">Plus rapide&nbsp;: <a href="tel:+33667213194">06&nbsp;67&nbsp;21&nbsp;31&nbsp;94</a></p>
   </div>
   <div class="fenetre fenetre--formulaire">
     <div class="fenetre__barre"><span class="fenetre__points" aria-hidden="true"><i></i><i></i><i></i></span><span class="fenetre__adresse">Nouvelle demande</span></div>
@@ -203,6 +233,11 @@
         <button class="bouton bouton--citron" type="submit">Envoyer ma demande</button>
         <p class="formulaire__statut" id="statut" role="status" aria-live="polite"></p>
       </div>
+      <div class="secours" id="secours" hidden>
+        <p>Rien ne s'est ouvert&nbsp;? Votre demande est prête&nbsp;:</p>
+        <a class="bouton bouton--encre secours__sms" id="secours-sms" href="sms:+33667213194">L'envoyer par SMS</a>
+        <button class="bouton bouton--encre" id="secours-copie" type="button">Copier ma demande</button>
+      </div>
       <p class="formulaire__rgpd">Le bouton ouvre votre messagerie avec la demande rédigée. Vos informations servent seulement à vous recontacter. <a href="mentions-legales.html#donnees">Données personnelles</a>.</p>
     </form>
   </div>
@@ -216,14 +251,13 @@
   </div>
   <div class="pied__bas">
     <img src="images/logo-sombre.svg" alt="J-Web Corp" width="130" height="40">
-    <p>Sites internet pour les commerces et les artisans.</p>
-    <p class="pied__liens"><a href="#contact">Demander mon site</a><a href="mentions-legales.html">Mentions légales et crédits</a></p>
+    <p class="pied__liens"><a class="bouton bouton--citron" href="#contact">Demander mon site</a><a class="bouton bouton--contour" href="mentions-legales.html">Mentions légales et crédits</a></p>
     <p class="pied__copie">© 2026 J-Web Corp</p>
   </div>
 </footer>
 
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="site.js" defer></script>
+<script src="site.js?v=0.3" defer></script>
 </body>
 </html>

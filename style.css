@@ -49,6 +49,8 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .bouton--encre:hover { background: var(--citron); color: var(--encre); }
 .bouton--citron { background: var(--citron); color: var(--encre); border-color: var(--citron); }
 .bouton--citron:hover { background: var(--creme); border-color: var(--creme); }
+.bouton--contour { color: var(--citron); border-color: var(--citron); }
+.bouton--contour:hover { background: var(--citron); color: var(--encre); }
 
 /* En-tête et barre de construction */
 .entete { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 2rem; padding: .85rem var(--bord); background: color-mix(in srgb, var(--creme) 94%, transparent); backdrop-filter: blur(10px); }
@@ -61,9 +63,10 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .entete__appel { min-height: 2.75rem; padding: .5rem 1.1rem; font-size: .98rem; }
 .chantier { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgb(17 17 17 / .08); }
 .chantier__barre { position: absolute; inset: 0; background: var(--encre); transform-origin: 0 50%; transform: scaleX(0); }
-.chantier__texte { position: fixed; left: 1rem; bottom: 1rem; z-index: 30; padding: .45rem .8rem; border-radius: 10px; background: var(--encre); color: var(--creme); font: 500 .85rem/1 var(--mono); }
+.chantier__texte { white-space: nowrap; padding: .45rem .8rem; border-radius: 10px; background: var(--encre); color: var(--creme); font: 500 .85rem/1 var(--mono); }
 .chantier__texte b { color: var(--citron); font-weight: 700; font-variant-numeric: tabular-nums; }
-@media (max-width: 960px) { .menu { display: none; } .entete__appel { margin-left: auto; } .chantier__texte { display: none; } }
+@media (max-width: 1180px) { .chantier__texte { display: none; } }
+@media (max-width: 960px) { .menu { display: none; } .entete__appel { margin-left: auto; } }
 
 /* Curseur qui construit */
 .curseur { position: absolute; left: 0; top: 0; z-index: 70; width: 28px; pointer-events: none; opacity: 0; filter: drop-shadow(0 6px 8px rgb(0 0 0 / .3)); }
@@ -111,7 +114,8 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 /* Le site d'exemple : photo du métier, police et couleurs propres */
 .mini { position: relative; container-type: inline-size; aspect-ratio: 16 / 10.5; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; border-radius: 0 0 calc(var(--rayon) - 3px) calc(var(--rayon) - 3px); background: var(--fond); color: var(--ink); transform-style: preserve-3d; }
 .mini.eclate { overflow: visible; }
-.mini__grille { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; background: repeating-linear-gradient(90deg, rgb(198 244 50 / .35) 0 1px, transparent 1px 8.33%), repeating-linear-gradient(0deg, rgb(198 244 50 / .35) 0 1px, transparent 1px 12.5%), #151515; }
+/* La devanture 3D : on entre par la vitrine, la photo du métier devient le site */
+.mini__devanture { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border-radius: inherit; opacity: 0; pointer-events: none; }
 .mini__photo { position: absolute; inset: 0; z-index: 0; border-radius: inherit; overflow: hidden; }
 .mini__photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--cadrage, 50% 50%); }
 .mini__photo::after { content: ""; position: absolute; inset: 0; background: var(--voile); }
@@ -219,11 +223,23 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .tuyau { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); }
 .tuyau__ligne { position: absolute; left: 1.75rem; right: 1.75rem; top: 1.75rem; height: 4px; background: rgb(17 17 17 / .12); border-radius: 2px; }
 .tuyau__remplissage { position: absolute; inset: 0; background: var(--encre); transform-origin: 0 50%; transform: scaleX(1); border-radius: 2px; }
-.tuyau__etapes { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.tuyau__etapes { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
 .noeud { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 14px; background: var(--citron); border: var(--trait) solid var(--encre); }
 .noeud svg { width: 1.6rem; fill: none; stroke: var(--encre); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tuyau h3 { margin-top: 1.1rem; font-size: clamp(1.4rem, 2.2vw, 1.8rem); font-weight: 700; }
 .tuyau p { margin-top: .4rem; color: var(--gris); max-width: 16em; }
+
+/* Qui : la carte de visite se retourne */
+.qui { max-width: var(--large); margin: 0 auto; padding: clamp(4.5rem, 9vw, 7.5rem) var(--marge) 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.qui__texte p { margin-top: 1.2rem; font-size: 1.2rem; max-width: 34em; }
+.qui__liens { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.5rem; }
+.carte { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1200px; transition: transform .16s var(--sortie); }
+.carte:active { transform: scale(.97); }
+.carte__corps { display: block; position: relative; transform-style: preserve-3d; transform: rotate(-3deg); transition: transform .6s cubic-bezier(.77, 0, .175, 1); }
+.carte__face { width: 100%; border-radius: 14px; backface-visibility: hidden; box-shadow: 0 30px 50px -26px rgb(17 17 17 / .6); }
+.carte__face--dos { position: absolute; inset: 0; transform: rotateY(180deg); }
+.carte.est-retournee .carte__corps { transform: rotate(3deg) rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .carte__corps { transition: none; } }
 
 /* Questions */
 .questions { padding-bottom: clamp(4.5rem, 9vw, 7.5rem); }
@@ -240,6 +256,11 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .contact { background: var(--encre); color: var(--creme); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; padding: clamp(4.5rem, 9vw, 8rem) var(--bord) clamp(3rem, 6vw, 5rem); }
 .contact h2 { font-size: clamp(2.4rem, 4.8vw, 4.2rem); }
 .contact__texte p { margin-top: 1.2rem; color: #d9d5ca; font-size: 1.2rem; }
+.contact__tel a { color: var(--citron); font: 700 1.5rem/1.2 var(--titre); white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
+.secours { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; padding: 1rem; border-radius: 12px; background: var(--creme-2); }
+.secours[hidden] { display: none; }
+.secours p { flex-basis: 100%; font-weight: 600; }
+@media (pointer: fine) { .secours__sms { display: none; } }
 .fenetre--formulaire { color: var(--encre); border-color: var(--citron); }
 .fenetre--formulaire .fenetre__barre { border-color: var(--encre); background: var(--citron); }
 .fenetre--formulaire .fenetre__adresse { background: rgb(17 17 17 / .1); }
@@ -265,8 +286,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .pied__lettrage { color: var(--citron); max-width: var(--large); margin: 0 auto; padding-top: clamp(2rem, 5vw, 4rem); transform-origin: 50% 100%; }
 .pied__lettrage svg { width: 100%; overflow: visible; }
 .pied__bas { max-width: var(--large); margin: 2.5rem auto 0; padding-top: 1.6rem; border-top: 1px solid rgb(245 242 234 / .2); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; font-size: .95rem; color: #d9d5ca; }
-.pied__liens { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-left: auto; }
-.pied__liens a { display: inline-flex; align-items: center; min-height: 44px; color: var(--creme); }
+.pied__liens { display: flex; flex-wrap: wrap; gap: .8rem; margin-left: auto; }
 .pied__copie { flex-basis: 100%; font-size: .85rem; color: #a8a49a; }
 
 /* Chantier : chaque section se dessine avant d'être remplie */
@@ -280,7 +300,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 
 /* Téléphone et tablette */
 @media (max-width: 900px) {
-  .ouverture, .prix, .projet, .projet--grill, .contact { grid-template-columns: minmax(0, 1fr); }
+  .ouverture, .prix, .projet, .projet--grill, .contact, .qui { grid-template-columns: minmax(0, 1fr); }
   .ouverture { padding-top: 1.5rem; }
   .ouverture__texte { display: contents; }
   .ouverture h1 { order: 0; }

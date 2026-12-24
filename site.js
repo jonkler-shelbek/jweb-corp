@@ -6,7 +6,7 @@
     garage: { nom: 'Garage du Centre', photo: 'images/metier-garage.jpg', liens: ['Carrosserie', 'Mécanique', 'Venir'], accroche: 'Carrosserie, mécanique et entretien', b1: 'Appeler le garage', b2: 'Devis par photos', cartes: ['Carrosserie', 'Mécanique', 'Pneus'], libelle: 'Garage' },
     coiffure: { nom: 'Atelier Coiffure', photo: 'images/metier-coiffure.jpg', liens: ['Prestations', 'Tarifs', 'Rendez-vous'], accroche: 'Coupe, couleur et barbe, sur rendez-vous', b1: 'Prendre rendez-vous', b2: 'Voir les tarifs', cartes: ['Coupe', 'Couleur', 'Barbe'], libelle: 'Coiffure' },
     boulangerie: { nom: 'La Fournée', photo: 'images/metier-boulangerie.jpg', liens: ['Le pain', 'Gâteaux', 'Horaires'], accroche: 'Pain au levain, cuit chaque matin', b1: 'Commander un gâteau', b2: 'Nos horaires', cartes: ['Pains', 'Viennoiseries', 'Gâteaux'], libelle: 'Boulangerie' },
-    boutique: { nom: 'Atelier Faïence', photo: 'images/metier-boutique.jpg', liens: ['Boutique', 'Nouveautés', 'Panier'], accroche: 'Céramiques faites main, livrées chez vous', b1: 'Voir la boutique', b2: 'Nouveautés', cartes: ['Bols', 'Tasses', 'Théières'], libelle: 'Boutique en ligne' },
+    boutique: { nom: 'Atelier Faïence', photo: 'images/metier-boutique.jpg', liens: ['Créations', 'Nouveautés', 'Venir'], accroche: 'Céramiques faites main, choisies une à une', b1: 'Venir à la boutique', b2: 'Nouveautés', cartes: ['Bols', 'Tasses', 'Théières'], libelle: 'Boutique' },
   };
 
   const $ = (sel, racine = document) => racine.querySelector(sel);
@@ -50,8 +50,11 @@
   champ.addEventListener('input', majNom);
   radios.forEach((r) => r.addEventListener('change', majMetier));
   addEventListener('pageshow', majMetier); // le navigateur restaure le formulaire au rechargement
+  radios[Math.floor(Math.random() * radios.length)].checked = true; // un autre commerce à chaque visite
   majMetier();
-  Object.values(METIERS).forEach((m) => { new Image().src = m.photo; }); // photos prêtes avant le premier clic
+
+  const carte = $('#carte');
+  carte.addEventListener('click', () => carte.classList.toggle('est-retournee'));
 
   // « Je veux ce site » emporte le nom et le métier jusqu'au formulaire
   const reduit = matchMedia('(prefers-reduced-motion: reduce)');
@@ -63,6 +66,17 @@
     if (!fm.value) fm.value = METIERS[metierChoisi()].libelle;
     $('#contact').scrollIntoView({ behavior: reduit.matches ? 'auto' : 'smooth' });
     $(fc.value ? '#f-prenom' : '#f-commerce').focus({ preventScroll: true });
+  });
+
+  // Si aucune messagerie ne s'ouvre, la demande part par SMS ou se copie
+  let texteDemande = '';
+  $('#secours-copie').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(texteDemande);
+      statut.textContent = `Demande copiée. Collez-la dans un message à ${formulaire.dataset.destinataire}.`;
+    } catch {
+      statut.textContent = `La copie est bloquée ici. Écrivez-moi à ${formulaire.dataset.destinataire}.`;
+    }
   });
 
   // Formulaire : vérification à la saisie, puis messagerie du visiteur (rien n'est stocké ici)
@@ -89,6 +103,9 @@
       return;
     }
     const corps = `Prénom : ${d.prenom}\nCommerce : ${d.commerce}\nMétier : ${d.metier || '-'}\nMe joindre : ${d.joindre}\n\n${d.message || ''}`;
+    texteDemande = corps;
+    $('#secours-sms').href = `sms:+33667213194?&body=${encodeURIComponent('Demande de site\n' + corps)}`;
+    $('#secours').hidden = false;
     location.href = `mailto:${dest}?subject=${encodeURIComponent('Demande de site · ' + d.commerce)}&body=${encodeURIComponent(corps)}`;
     statut.textContent = "Votre messagerie s'ouvre avec la demande prête. Il ne reste qu'à l'envoyer.";
   });
@@ -143,35 +160,109 @@
     // un seul curseur : les chantiers passent l'un après l'autre ; celui qui attend accélère celui en cours
     const file = [];
     let enCours = null;
-    const suivant = () => { enCours = file.shift() || null; if (enCours) enCours.play(); };
-    const jouer = (tl) => {
-      file.push(tl);
+    const aLEcran = (el) => { const r = rect(el); return r.bottom > innerHeight * .35 && r.top < innerHeight * .9; };
+    const finir = (tl) => tl.eventCallback('onComplete', null).progress(1);
+    // une section que le visiteur a dépassée se termine d'un coup : celle qu'il regarde n'attend jamais
+    const suivant = () => {
+      while ((enCours = file.shift() || null)) {
+        if (aLEcran(enCours.section)) { enCours.tl.play(); return; }
+        finir(enCours.tl);
+      }
+    };
+    const depasser = () => {
+      if (montage && montage.isActive()) { if (!aLEcran(scene)) montage.progress(1); }
+      else if (enCours && !aLEcran(enCours.section)) { finir(enCours.tl); suivant(); }
+    };
+    addEventListener('scroll', depasser, { passive: true });
+    const jouer = (tl, section) => {
+      file.push({ tl, section });
+      depasser();
       if (montage && montage.isActive()) montage.timeScale(5);
-      else if (enCours) enCours.timeScale(3);
-      else suivant();
+      else if (!enCours) suivant();
+      else if (enCours.tl !== tl) enCours.tl.timeScale(3);
     };
 
-    const construire = (rapide) => {
+    // La devanture : 60 images par métier (blender/), l'enseigne est écrite par-dessus au nom du visiteur.
+    // Mêmes formules que blender/trajet.py : la caméra est de face, un point de la scène se place par simple proportion.
+    const toileDev = $('#devanture');
+    const plume = toileDev.getContext('2d');
+    const NB = 60;
+    const LAMPES = 34; // rideau levé, enseigne allumée : l'image fixe pendant que le visiteur écrit son nom
+    const lisse = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+    let jeu = { cle: '', images: [] };
+    const chargerDevanture = (cle) => {
+      if (jeu.cle !== cle) jeu = { cle, images: Array.from({ length: NB }, (_, n) => Object.assign(new Image(), { src: `images/devanture/${cle}/${String(n).padStart(3, '0')}.webp` })) };
+      return jeu.images;
+    };
+    const peindre = (voulue) => {
+      let f = Math.round(voulue);
+      while (f >= 0 && !(jeu.images[f]?.complete && jeu.images[f].naturalWidth)) f--;
+      if (f < 0) return;
+      const L = toileDev.width;
+      plume.shadowBlur = 0;
+      plume.drawImage(jeu.images[f], 0, 0, L, toileDev.height);
+      const k = lisse((f - 16) / 43);
+      const e = L * 30 / 36 / (-.35 + 7.3 - 4.6 * k); // pixels par mètre, au plan de l'enseigne
+      const y = L * 10.5 / 32 + .075 * (1 - k) * L - (3.56 - (1.55 + .23 * k)) * e;
+      if (y < -.4 * e) return;
+      const lum = f < 3 ? 0 : f === 3 ? .7 : f === 4 ? .15 : Math.min(1, .75 + (f - 5) * .08);
+      const style = getComputedStyle(mini);
+      const nom = style.getPropertyValue('--mini-casse').trim() === 'uppercase' ? nomAffiche().toUpperCase() : nomAffiche();
+      const police = (h) => `${Math.max(400, style.getPropertyValue('--mini-graisse').trim())} ${h}px ${style.getPropertyValue('--mini-titre')}`;
+      plume.font = police(100);
+      const h = Math.min(.44 * e, 4.6 * e / plume.measureText(nom).width * 100);
+      plume.font = police(h);
+      plume.textAlign = 'center';
+      plume.textBaseline = 'middle';
+      plume.fillStyle = `rgb(${120 + 135 * lum} ${116 + 126 * lum} ${108 + 104 * lum})`;
+      plume.shadowColor = `rgb(255 190 95 / ${lum})`;
+      plume.shadowBlur = .3 * e * lum;
+      plume.fillText(nom, L / 2, y + h * .04);
+    };
+
+    let tour = 0;
+    const construire = async (rapide, depart = 0) => {
+      const moi = ++tour;
       if (montage) montage.progress(1).kill();
+      const economie = navigator.connection?.saveData; // forfait limité : on montre directement le site
+      gsap.set(Object.values(k).filter((el) => el !== k.photo).concat(prix), { autoAlpha: 0 });
+      if (!economie) {
+        gsap.set(toileDev, { autoAlpha: 1 });
+        const images = chargerDevanture(metierChoisi());
+        const style = getComputedStyle(mini);
+        await Promise.all([images[depart].decode(), document.fonts.load(`${style.getPropertyValue('--mini-graisse')} 40px ${style.getPropertyValue('--mini-titre')}`)]).catch(() => {});
+        if (moi !== tour) return;
+        peindre(depart);
+        await Promise.race([Promise.all(images.map((im) => im.decode().catch(() => {}))), new Promise((r) => { setTimeout(r, 4000); })]); // réseau lent : on part avec ce qui est arrivé
+        if (moi !== tour) return;
+      }
+      const v = { f: depart };
       const t = { n: 0 };
       const nom = nomAffiche();
       montage = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => { gsap.to(curseur, { autoAlpha: 0, duration: .3 }); if (!enCours) suivant(); } })
         .set(curseur, { x: () => rect(fenetre).right + scrollX - 30, y: () => rect(fenetre).bottom + scrollY - 20 })
-        .set('.mini__grille', { autoAlpha: 1 })
-        .set([...Object.values(k), prix], { autoAlpha: 0 })
-        .call(() => { k.titre.textContent = ''; })
+        .call(() => { k.titre.textContent = ''; });
+      if (!economie) {
+        const duree = 3.8 * (NB - 1 - depart) / (NB - 1);
+        montage
+          .call(dire("l'enseigne s'allume"), null, 0)
+          .to(v, { f: NB - 1, duration: duree, ease: 'none', onUpdate: () => peindre(v.f) }, 0);
+        if (!depart) { // le curseur attrape le rideau et le lève
+          montage.add(vers(mini, .5, .76, .5), 0).add(clic(), .45).call(dire('le rideau se lève'), null, .6)
+            .add(vers(mini, .5, .32, 1.4), .65);
+        }
+        montage
+          .to(curseur, { autoAlpha: 0, duration: .2 }, '>')
+          .call(dire('entrez, la boutique est ouverte'), null, duree * .6)
+          .to(toileDev, { autoAlpha: 0, duration: .35, ease: 'none' }, duree);
+      }
+      montage
         .call(dire(() => `construction de ${enAdresse(nomAffiche())}…`))
         // le menu
         .add(vers(k.nav, .2, .5))
         .add(clic())
-        .fromTo(k.nav, { autoAlpha: 1, scaleX: 0, transformOrigin: '0 50%' }, { scaleX: 1, duration: .45 }, '<.05')
+        .fromTo(k.nav, { autoAlpha: 1, scaleX: 0, transformOrigin: '0 50%' }, { scaleX: 1, duration: .45, immediateRender: false }, '<.05')
         .call(dire('menu posé'))
-        // la photo du métier
-        .add(vers(fenetre, .55, .5))
-        .add(clic())
-        .fromTo(k.photo, { autoAlpha: 1, clipPath: 'inset(46% 46% 46% 46% round 14px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: .7, ease: 'expo.inOut' }, '<.05')
-        .to('.mini__grille', { autoAlpha: 0, duration: .4 }, '<.3')
-        .call(dire('photo ajoutée'))
         // le titre, tapé lettre par lettre
         .add(vers(k.titre, .1, .5))
         .add(clic())
@@ -183,7 +274,7 @@
         .fromTo(k.accroche, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: .4 })
         .add(vers(k.boutons, .15, .5, .4), '<')
         .add(clic())
-        .fromTo(k.boutons, { autoAlpha: 1, scale: .6, transformOrigin: '0 50%' }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, '<.05')
+        .fromTo(k.boutons, { autoAlpha: 1, scale: .6, transformOrigin: '0 50%' }, { scale: 1, duration: .5, ease: 'back.out(2.4)', immediateRender: false }, '<.05')
         .call(dire('boutons branchés'))
         // les services
         .set(k.cartes, { autoAlpha: 1 })
@@ -202,11 +293,28 @@
         // le prix tombe
         .fromTo(prix, { scale: 2.2, rotate: -12, autoAlpha: 0 }, { scale: 1, rotate: 0, autoAlpha: 1, duration: .55, ease: 'back.out(2)' })
         .call(dire(() => `en ligne : ${enAdresse(nomAffiche())}`));
-      montage.timeScale(rapide ? 2.2 : 1.3);
+      montage.timeScale(rapide ? 1.7 : 1.3);
+      if (!aLEcran(scene)) montage.progress(1);
     };
     construire(false);
     const reconstruire = () => construire(true);
     radios.forEach((r) => r.addEventListener('change', reconstruire));
+    // Le nom s'écrit en direct sur l'enseigne ; quand le visiteur s'arrête, on entre et le site se monte
+    let pause = 0;
+    const ecrireEnseigne = () => {
+      clearTimeout(pause);
+      if (!navigator.connection?.saveData) {
+        tour++;
+        if (montage) montage.progress(1).kill();
+        chargerDevanture(metierChoisi());
+        gsap.set(Object.values(k).filter((el) => el !== k.photo).concat(prix), { autoAlpha: 0 });
+        gsap.set(toileDev, { autoAlpha: 1 });
+        peindre(LAMPES);
+        consoleTexte.textContent = 'votre nom sur l\'enseigne…';
+      }
+      pause = setTimeout(() => construire(true, LAMPES), 1100);
+    };
+    champ.addEventListener('input', ecrireEnseigne);
 
     // La fenêtre suit légèrement la souris (ordinateur seulement)
     let suivre = null;
@@ -230,8 +338,9 @@
       prix: '.barre, .prix__choc, .prix__pourquoi, .ticket',
       realisations: '.projet__texte',
       etapes: '.tuyau h3, .tuyau p',
+      qui: '.carte, .qui__texte p',
       questions: 'details',
-      contact: '.contact__texte p, .fenetre--formulaire',
+      contact: '.contact__texte p', // le formulaire reste toujours visible et utilisable
     };
     $$('[data-chantier]').forEach((section) => {
       const titre = $('[data-tape]', section);
@@ -243,7 +352,7 @@
         .add(clic())
         .fromTo(titre, { clipPath: 'inset(-10% 100% -10% 0%)' }, { clipPath: 'inset(-10% 0% -10% 0%)', duration: .7, ease: 'steps(14)' }, '<')
         .call(() => blocs.forEach((b) => b.classList.add('plan')))
-        .fromTo(blocs, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: .5, stagger: .07, ease: 'power3.out' }, '<.1')
+        .fromTo(blocs, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .5, stagger: .07, ease: 'power3.out' }, '<.1')
         .to(curseur, { autoAlpha: 0, duration: .3 }, '>.1')
         .call(() => { blocs.forEach((b) => b.classList.remove('plan')); section.classList.remove('en-chantier'); }, null, '>.5');
 
@@ -278,7 +387,7 @@
       if (section.getBoundingClientRect().top < innerHeight * .85) tl.progress(1);
       else {
         tl.eventCallback('onComplete', suivant);
-        ScrollTrigger.create({ trigger: section, start: 'top 88%', once: true, onEnter: () => jouer(tl) });
+        ScrollTrigger.create({ trigger: section, start: 'top 88%', once: true, onEnter: () => jouer(tl, section) });
       }
     });
 
@@ -324,6 +433,11 @@
 
     return () => {
       radios.forEach((r) => r.removeEventListener('change', reconstruire));
+      champ.removeEventListener('input', ecrireEnseigne);
+      removeEventListener('scroll', depasser);
+      clearTimeout(pause);
+      tour++;
+      gsap.set([toileDev, prix, ...Object.values(k)], { clearProps: 'all' });
       if (suivre) { scene.removeEventListener('pointermove', suivre); scene.removeEventListener('pointerleave', lacher); }
       mini.classList.remove('eclate');
     };
