@@ -24,7 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"J-Web Corp","description":"Création de sites internet pour les commerces et les artisans.","url":"https://jonkler-shelbek.github.io/jweb-corp/","image":"https://jonkler-shelbek.github.io/jweb-corp/images/partage.jpg","telephone":"+33667213194","email":"jweb.corp99@gmail.com","areaServed":{"@type":"Country","name":"France"},"makesOffer":{"@type":"Offer","name":"Site vitrine, jusqu'à 5 pages","price":"400","priceCurrency":"EUR"}}
 </script>
-<link rel="stylesheet" href="style.css?v=0.3.1">
+<link rel="stylesheet" href="style.css?v=0.4">
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -55,6 +55,7 @@
 <section class="ouverture" id="haut" aria-labelledby="titre-ouverture">
   <div class="ouverture__texte">
     <h1 id="titre-ouverture">Le site de votre commerce.<span class="prix-titre"> 400&nbsp;€.</span></h1>
+    <p class="promesse">Vos horaires, vos prix, votre numéro&nbsp;: vos clients trouvent tout et vous appellent d'un geste.</p>
     <p class="console" aria-live="off"><span class="console__invite" aria-hidden="true">J<i></i></span><span id="console">votre site se construit…</span></p>
     <ul class="atouts" aria-label="Ce que vous obtenez">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Sur mesure</li>
@@ -77,6 +78,7 @@
         <label class="puce"><input type="radio" name="metier" value="boutique"><span>Boutique</span></label>
       </fieldset>
       <p class="essai__aide">Tapez votre nom, choisissez votre métier&nbsp;: l'enseigne s'allume et votre site se monte.</p>
+      <a class="lien-fleche" href="#realisations">Voir des sites déjà construits</a>
     </form>
   </div>
 
@@ -123,23 +125,27 @@
       <li><span>Version téléphone</span><b>inclus</b></li>
       <li><span>Bouton d'appel et formulaire</span><b>inclus</b></li>
       <li><span>Référencement Google de base</span><b>inclus</b></li>
+      <li><span>Deux séries de corrections</span><b>inclus</b></li>
       <li><span>Mise en ligne</span><b>inclus</b></li>
       <li class="ticket__cadeau"><span>Gestion de l'hébergement</span><b><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10 3 6 3 6 5.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z"/></svg>Offerte</b></li>
     </ul>
     <p class="ticket__total"><span>Total</span><strong>400&nbsp;€</strong></p>
-    <p class="ticket__note">Seul l'hébergement se paie à part, à votre nom&nbsp;: environ 84&nbsp;€&nbsp;HT par an. TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</p>
+    <p class="ticket__paiement">50&nbsp;€ pour commencer, 350&nbsp;€ à la fin.</p>
+    <p class="ticket__note">Seul l'hébergement se paie à part, à votre nom&nbsp;: environ 84&nbsp;€&nbsp;HT par an, nom de domaine compris la première année. TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</p>
   </div>
-  <p class="prix__source">* Prix médians en agence, baromètre 2026 de La Fabrique du Net. Hébergement&nbsp;: tarif o2switch, novembre 2026.</p>
+  <p class="prix__source">* Prix médians en agence, baromètre 2026 de La Fabrique du Net. Hébergement&nbsp;: tarif o2switch, décembre 2026.</p>
 </section>
 
 <section class="realisations" id="realisations" aria-labelledby="titre-realisations" data-chantier="section.realisations">
   <h2 id="titre-realisations" data-tape>Déjà construits.</h2>
+  <p class="realisations__note">Commerces fictifs, créés pour montrer le travail. Le vôtre aura sa propre identité.</p>
 
   <article class="projet projet--auto">
     <div class="projet__texte">
       <h3>JWeb Auto</h3>
       <p>Garage de carrosserie et de mécanique.</p>
       <ul class="etiquettes"><li>Animation 3D</li><li>Devis par photos</li><li>Avant / après</li></ul>
+      <a class="bouton bouton--citron" href="https://jonkler-shelbek.github.io/jweb-auto-demo/" rel="noopener noreferrer" target="_blank">Visiter le site<span class="visuellement-cache"> JWeb Auto (nouvel onglet)</span></a>
     </div>
     <div class="projet__visuels">
       <div class="fenetre fenetre--sombre projet__3d">
@@ -171,7 +177,6 @@
       <div class="telephone"><img src="images/jweb-grill-telephone.jpg" alt="JWeb Grill sur téléphone, avec la barre Commander, Réserver, Itinéraire." width="390" height="844" loading="lazy"></div>
     </div>
   </article>
-  <p class="realisations__note">Commerces fictifs, créés pour montrer le travail. Le vôtre aura sa propre identité.</p>
 </section>
 
 <section class="etapes" id="etapes" aria-labelledby="titre-etapes" data-chantier="section.etapes">
@@ -181,7 +186,7 @@
     <ol class="tuyau__etapes" role="list">
       <li><span class="noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.7 4.4-2.1 1.4a11 11 0 0 0 5.5 5.5l1.4-2.1 4.4 1.7v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg></span><h3>Un appel</h3><p>15 minutes pour parler de votre commerce.</p></li>
       <li><span class="noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 6 10 3.5h4L15.5 6"/></svg></span><h3>Vos photos</h3><p>Et vos horaires, vos prix. Par message.</p></li>
-      <li><span class="noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M9.5 12.5l2 2 3.5-4"/></svg></span><h3>Vous validez</h3><p>Sur votre téléphone. Je corrige.</p></li>
+      <li><span class="noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M9.5 12.5l2 2 3.5-4"/></svg></span><h3>Vous validez</h3><p>Sur votre téléphone. Je corrige, deux fois s'il le faut.</p></li>
       <li><span class="noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3>En ligne</h3><p>Environ une semaine après vos contenus.</p></li>
     </ol>
   </div>
@@ -210,15 +215,18 @@
     <details><summary>Je n'ai pas de photos.</summary><p>Je vous montre comment les prendre au téléphone. Vos vrais produits rassurent plus que des images de banque.</p></details>
     <details><summary>Et pour changer un horaire plus tard&nbsp;?</summary><p>Un message suffit pour un horaire, un prix ou une photo. Une nouvelle page se chiffre avant.</p></details>
     <details><summary>Boutique en ligne, réservation&nbsp;?</summary><p>Le site peut renvoyer vers votre service de réservation ou de commande. Une boutique complète se fait sur devis.</p></details>
-    <details><summary>Et l'hébergement&nbsp;?</summary><p>Environ 84&nbsp;€&nbsp;HT par an chez o2switch (tarif de novembre 2026), payé à votre nom. Je m'en occupe gratuitement.</p></details>
+    <details><summary>Qu'est-ce que je paie en plus&nbsp;?</summary><p>L'hébergement&nbsp;: environ 84&nbsp;€&nbsp;HT par an chez o2switch (tarif de décembre 2026), payé à votre nom. Je m'en occupe gratuitement. Le nom de domaine est compris la première année, puis son renouvellement s'ajoute.</p></details>
+    <details><summary>Quand est-ce que je paie&nbsp;?</summary><p>Un acompte de 50&nbsp;€ pour commencer. Le reste, 350&nbsp;€, à la fin, quand vous avez validé votre site.</p></details>
+    <details><summary>Et si quelque chose ne me plaît pas&nbsp;?</summary><p>Vous m'envoyez toutes vos remarques, je corrige, et on recommence une deuxième fois. Au-delà, je vous donne le prix avant.</p></details>
   </div>
 </section>
 
 <section class="contact" id="contact" aria-labelledby="titre-contact" data-chantier="section.contact">
   <div class="contact__texte">
     <h2 id="titre-contact" data-tape>On construit le vôtre&nbsp;?</h2>
-    <p>Un nom, un numéro. Je vous rappelle, sans engagement.</p>
-    <p class="contact__tel">Plus rapide&nbsp;: <a href="tel:+33667213194">06&nbsp;67&nbsp;21&nbsp;31&nbsp;94</a></p>
+    <p>Premier appel de 15&nbsp;minutes, gratuit et sans engagement.</p>
+    <p><a class="bouton bouton--citron" href="tel:+33667213194">Appeler le 06&nbsp;67&nbsp;21&nbsp;31&nbsp;94</a></p>
+    <p>Ou laissez un nom et un numéro&nbsp;: je vous rappelle.</p>
   </div>
   <div class="fenetre fenetre--formulaire">
     <div class="fenetre__barre"><span class="fenetre__points" aria-hidden="true"><i></i><i></i><i></i></span><span class="fenetre__adresse">Nouvelle demande</span></div>

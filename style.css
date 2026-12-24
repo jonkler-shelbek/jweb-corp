@@ -75,6 +75,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 /* Ouverture */
 .ouverture { overflow-x: clip; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 4.5vw, 4.5rem); align-items: center; padding: clamp(2rem, 4.5vw, 4rem) var(--bord) clamp(3rem, 7vw, 6rem); }
 .ouverture h1 { font-size: clamp(2.7rem, 5vw, 5rem); font-weight: 700; }
+.promesse { margin-top: 1.3rem; max-width: 27em; font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.4; }
 .prix-titre { display: inline-block; background: var(--citron); padding: 0 .14em; border-radius: .12em; margin-top: .06em; }
 .console { display: flex; align-items: center; gap: .7rem; margin-top: 1.6rem; font: 500 clamp(.95rem, 1.2vw, 1.05rem)/1.3 var(--mono); color: var(--gris); min-height: 2.2rem; }
 .console__invite { display: inline-flex; align-items: flex-end; gap: 3px; padding: .3rem .45rem; border-radius: 7px; background: var(--encre); color: var(--creme); font: 800 1rem/1 var(--titre); }
@@ -97,6 +98,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .puce input:checked + span { background: var(--encre); color: var(--citron); transform: scale(1.08); }
 .puce input:focus-visible + span { box-shadow: 0 0 0 4px var(--citron); outline: 2px solid var(--encre); outline-offset: 2px; }
 .puce input:active + span { transform: scale(.94); }
+.essai .lien-fleche { justify-self: start; }
 .essai__aide { font-size: .95rem; color: var(--gris); }
 
 /* La scène 3D et la fenêtre du logo */
@@ -191,6 +193,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .ticket__cadeau svg { width: 1rem; fill: none; stroke: var(--citron); stroke-width: 2; stroke-linejoin: round; }
 .ticket__total { display: flex; align-items: baseline; justify-content: space-between; padding-top: 1rem; font: 700 1.2rem/1 var(--titre); text-transform: uppercase; letter-spacing: .04em; }
 .ticket__total strong { font-size: clamp(3rem, 6vw, 4.4rem); letter-spacing: -0.03em; background: var(--citron); padding: .05em .15em; border-radius: 10px; }
+.ticket__paiement { margin-top: 1.1rem; font-weight: 700; }
 .ticket__note { margin-top: 1.1rem; font-size: .9rem; line-height: 1.5; color: var(--gris); }
 
 /* Réalisations : le noir du recto */
@@ -216,7 +219,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .telephone { position: absolute; right: 0; bottom: 0; width: 17%; min-width: 5.5rem; border: 5px solid var(--creme); border-radius: 22px; overflow: hidden; background: var(--encre); box-shadow: 0 24px 40px -16px rgb(0 0 0 / .7); }
 .projet--grill .projet__visuels { padding: 0 3.5rem 3rem 0; }
 .projet--grill .telephone { width: 24%; }
-.realisations__note { margin-top: 3rem; color: #a8a49a; font-size: .95rem; }
+.realisations__note { margin-top: 1rem; color: #a8a49a; font-size: .95rem; }
 
 /* Étapes : un chantier en quatre nœuds */
 .etapes, .questions { max-width: var(--large); margin: 0 auto; padding: clamp(4.5rem, 9vw, 7.5rem) var(--marge) 0; }
@@ -256,7 +259,6 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .contact { background: var(--encre); color: var(--creme); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; padding: clamp(4.5rem, 9vw, 8rem) var(--bord) clamp(3rem, 6vw, 5rem); }
 .contact h2 { font-size: clamp(2.4rem, 4.8vw, 4.2rem); }
 .contact__texte p { margin-top: 1.2rem; color: #d9d5ca; font-size: 1.2rem; }
-.contact__tel a { color: var(--citron); font: 700 1.5rem/1.2 var(--titre); white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
 .secours { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; padding: 1rem; border-radius: 12px; background: var(--creme-2); }
 .secours[hidden] { display: none; }
 .secours p { flex-basis: 100%; font-weight: 600; }
@@ -304,6 +306,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
   .ouverture { padding-top: 1.5rem; }
   .ouverture__texte { display: contents; }
   .ouverture h1 { order: 0; }
+  .promesse { margin-top: -.8rem; }
   .console { order: 1; margin-top: -1rem; }
   .scene { order: 2; }
   .atouts { order: 3; margin-top: 0; }
